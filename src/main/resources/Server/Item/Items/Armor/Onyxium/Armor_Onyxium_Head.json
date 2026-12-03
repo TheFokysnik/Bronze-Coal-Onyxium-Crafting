@@ -35,8 +35,8 @@
     "BaseDamageResistance": 0,
     "CosmeticsToHide": ["EarAccessory", "Ear", "Haircut", "HeadAccessory"],
     "DamageResistance": {
-      "Physical": [{"Amount": 0.05, "CalculationType": "Multiplicative"}],
-      "Projectile": [{"Amount": 0.05, "CalculationType": "Multiplicative"}]
+      "Physical": [{"Amount": 0.05, "CalculationType": "Percent"}],
+      "Projectile": [{"Amount": 0.05, "CalculationType": "Percent"}]
     },
     "StatModifiers": {
       "Health": [{"Amount": 9, "CalculationType": "Additive"}],

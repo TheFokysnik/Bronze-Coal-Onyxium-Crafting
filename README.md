@@ -1,7 +1,7 @@
 # Bronze & Onyxium Crafting
 
 ![Hytale Server Mod](https://img.shields.io/badge/Hytale-Server%20Mod-0ea5e9?style=for-the-badge)
-![Version](https://img.shields.io/badge/version-2.3.0-10b981?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-2.9-10b981?style=for-the-badge)
 ![Java](https://img.shields.io/badge/Java-21+-f97316?style=for-the-badge&logo=openjdk&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-a855f7?style=for-the-badge)
 
@@ -94,19 +94,13 @@ All ores generate in every rock type: **Stone, Basalt, Sandstone, Shale, Volcani
 
 ## 🛠️ Building from Source
 
-### Prerequisites
-- Java 21 or higher
-- Gradle (included via wrapper)
-- Hytale Server JAR (place in `libs/HytaleServer.jar`)
+Use JDK 25 and a Hytale Server 0.7.2 JAR from your installation. Place it at `libs/HytaleServer.jar` in the checkout or supply its path as shown below. On Windows, use `gradlew.bat`.
 
-### Build Steps
 ```bash
-git clone https://github.com/TheFokysnik/Bronze-Coal-Onyxium-Crafting.git
-cd Bronze-Coal-Onyxium-Crafting
-./gradlew build
+./gradlew jar -PhytaleServerJar=/path/to/HytaleServer.jar
 ```
 
-The compiled mod will be automatically placed in your Hytale mods directory.
+The build writes `build/libs/BronzeOnyxiumCrafting-2.9.jar`.
 
 ## 🔧 Crafting Requirements
 

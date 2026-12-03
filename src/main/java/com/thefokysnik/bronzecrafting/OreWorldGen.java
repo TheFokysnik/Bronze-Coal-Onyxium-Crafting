@@ -3,8 +3,12 @@ package com.thefokysnik.bronzecrafting;
 import com.hypixel.hytale.assetstore.map.BlockTypeAssetMap;
 import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType;
-import com.hypixel.hytale.server.core.universe.world.chunk.BlockChunk;
 import com.hypixel.hytale.server.core.universe.world.chunk.WorldChunk;
+import com.hypixel.hytale.server.core.universe.world.chunk.ChunkColumn;
+import com.hypixel.hytale.server.core.universe.world.chunk.section.BlockSection;
+import com.hypixel.hytale.server.core.universe.world.storage.ChunkStore;
+import com.hypixel.hytale.component.Holder;
+import com.hypixel.hytale.math.util.ChunkUtil;
 import com.hypixel.hytale.server.core.universe.world.events.ChunkPreLoadProcessEvent;
 
 import java.util.HashMap;
@@ -155,32 +159,33 @@ public class OreWorldGen {
                 return;
             }
             
-            BlockChunk blockChunk = worldChunk.getBlockChunk();
-            if (blockChunk == null) {
+            ChunkColumn column = event.getHolder().getComponent(ChunkColumn.getComponentType());
+            if (column == null || column.getSectionHolders() == null) {
                 return;
             }
+            Holder<ChunkStore>[] sections = column.getSectionHolders();
             
-            int chunkX = blockChunk.getX();
-            int chunkZ = blockChunk.getZ();
+            int chunkX = worldChunk.getX();
+            int chunkZ = worldChunk.getZ();
             
             // Seed random with chunk coordinates for consistent generation
             random.setSeed(chunkX * 341873128712L + chunkZ * 132897987541L);
             
             // Generate Tin ore veins (Y20-100, common like copper)
             if (!rockToTinOre.isEmpty()) {
-                generateOreVeins(blockChunk, rockToTinOre, TIN_MIN_Y, TIN_MAX_Y, 
+                generateOreVeins(sections, rockToTinOre, TIN_MIN_Y, TIN_MAX_Y,
                                 TIN_VEINS_PER_CHUNK, TIN_VEIN_SIZE);
             }
             
             // Generate Onyxium ore veins (Y5-45, rare like diamond)
             if (!rockToOnyxiumOre.isEmpty()) {
-                generateOreVeins(blockChunk, rockToOnyxiumOre, ONYXIUM_MIN_Y, ONYXIUM_MAX_Y,
+                generateOreVeins(sections, rockToOnyxiumOre, ONYXIUM_MIN_Y, ONYXIUM_MAX_Y,
                                 ONYXIUM_VEINS_PER_CHUNK, ONYXIUM_VEIN_SIZE);
             }
             
             // Generate Coal ore veins (Y20-100, common)
             if (!rockToCoalOre.isEmpty()) {
-                generateOreVeins(blockChunk, rockToCoalOre, COAL_MIN_Y, COAL_MAX_Y,
+                generateOreVeins(sections, rockToCoalOre, COAL_MIN_Y, COAL_MAX_Y,
                                 COAL_VEINS_PER_CHUNK, COAL_VEIN_SIZE);
             }
             
@@ -192,12 +197,12 @@ public class OreWorldGen {
     /**
      * Generate ore veins in a chunk, using the rock-to-ore mapping.
      */
-    private void generateOreVeins(BlockChunk chunk, Map<Integer, Integer> rockToOre, 
+    private void generateOreVeins(Holder<ChunkStore>[] chunk, Map<Integer, Integer> rockToOre,
                                   int minY, int maxY, int veinsPerChunk, int veinSize) {
         for (int i = 0; i < veinsPerChunk; i++) {
-            int x = random.nextInt(16);
+            int x = random.nextInt(ChunkUtil.SIZE);
             int y = minY + random.nextInt(Math.max(1, maxY - minY));
-            int z = random.nextInt(16);
+            int z = random.nextInt(ChunkUtil.SIZE);
             
             generateSingleVein(chunk, rockToOre, x, y, z, veinSize);
         }
@@ -207,7 +212,7 @@ public class OreWorldGen {
      * Generate a single ore vein at the specified position.
      * Replaces rock blocks with the appropriate ore variant.
      */
-    private void generateSingleVein(BlockChunk chunk, Map<Integer, Integer> rockToOre, 
+    private void generateSingleVein(Holder<ChunkStore>[] chunk, Map<Integer, Integer> rockToOre,
                                     int startX, int startY, int startZ, int size) {
         for (int i = 0; i < size; i++) {
             int x = startX + random.nextInt(3) - 1;
@@ -215,17 +220,22 @@ public class OreWorldGen {
             int z = startZ + random.nextInt(3) - 1;
             
             // Bounds check
-            if (x < 0 || x >= 16 || z < 0 || z >= 16 || y < 0 || y >= 256) {
+            if (x < 0 || x >= ChunkUtil.SIZE || z < 0 || z >= ChunkUtil.SIZE || y < 0 || y >= ChunkUtil.HEIGHT) {
                 continue;
             }
             
             // Get current block and check if it's a replaceable rock type
-            int currentBlock = chunk.getBlock(x, y, z);
+            int sectionIndex = ChunkUtil.indexSection(y);
+            if (sectionIndex < 0 || sectionIndex >= chunk.length || chunk[sectionIndex] == null) continue;
+            BlockSection section = chunk[sectionIndex].getComponent(BlockSection.getComponentType());
+            if (section == null) continue;
+            int index = ChunkUtil.indexBlock(x, y & ChunkUtil.SIZE_MASK, z);
+            int currentBlock = section.get(index);
             Integer oreId = rockToOre.get(currentBlock);
             
             if (oreId != null) {
                 // Replace rock with the matching ore variant
-                chunk.setBlock(x, y, z, oreId, 0, 0);
+                section.set(index, oreId, 0, 0);
             }
             
             // Move starting position slightly for next block in vein

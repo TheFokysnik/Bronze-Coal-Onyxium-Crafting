@@ -24,6 +24,7 @@ bin/
 # Exception: Keep Gradle wrapper and dependencies
 !gradle-wrapper.jar
 !libs/*.jar
+/libs/HytaleServer.jar
 
 # IDE - IntelliJ IDEA
 .idea/

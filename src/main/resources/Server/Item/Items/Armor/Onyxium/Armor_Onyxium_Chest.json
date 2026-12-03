@@ -40,8 +40,8 @@
     "BaseDamageResistance": 0,
     "CosmeticsToHide": ["Overtop"],
     "DamageResistance": {
-      "Physical": [{"Amount": 0.09, "CalculationType": "Multiplicative"}],
-      "Projectile": [{"Amount": 0.09, "CalculationType": "Multiplicative"}]
+      "Physical": [{"Amount": 0.09, "CalculationType": "Percent"}],
+      "Projectile": [{"Amount": 0.09, "CalculationType": "Percent"}]
     },
     "StatModifiers": {
       "Health": [{"Amount": 17, "CalculationType": "Additive"}],

@@ -3,7 +3,7 @@ plugins {
 }
 
 group = 'com.thefokysnik'
-version = '2.3'
+version = '2.9'
 
 java {
     sourceCompatibility = JavaVersion.VERSION_21
@@ -14,13 +14,20 @@ repositories {
     mavenCentral()
 }
 
+def hytaleServerJar = providers.gradleProperty('hytaleServerJar').orElse(providers.provider {
+    def workspaceJar = file('../_serverlib/HytaleServer-0.7.2.jar')
+    workspaceJar.isFile() ? workspaceJar.absolutePath : file('libs/HytaleServer.jar').absolutePath
+})
+
 dependencies {
-    compileOnly files('libs/HytaleServer.jar')
+    compileOnly files(hytaleServerJar)
 }
 
 jar {
     archiveBaseName = 'BronzeOnyxiumCrafting'
-    destinationDirectory = file(System.getProperty("user.home") + "/Library/Application Support/Hytale/UserData/Mods")
+    // OreWorldGen injects veins into new chunk holders. Do not replace whole vanilla
+    // biomes with obsolete copies: that breaks current schemas and other generators.
+    exclude 'Server/HytaleGenerator/**'
     
     manifest {
         attributes(

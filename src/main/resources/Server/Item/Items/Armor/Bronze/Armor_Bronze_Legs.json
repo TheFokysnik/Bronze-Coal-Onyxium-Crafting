@@ -45,8 +45,8 @@
       "Health": [{"Amount": 15, "CalculationType": "Additive"}]
     },
     "DamageResistance": {
-      "Physical": [{"Amount": 0.07, "CalculationType": "Multiplicative"}],
-      "Projectile": [{"Amount": 0.07, "CalculationType": "Multiplicative"}]
+      "Physical": [{"Amount": 0.07, "CalculationType": "Percent"}],
+      "Projectile": [{"Amount": 0.07, "CalculationType": "Percent"}]
     }
   },
   "MaxDurability": 115,

@@ -3,13 +3,32 @@
     "Name": "server.items.Ore_Onyxium_Slate.name"
   },
   "Icon": "Icons/ItemsGenerated/Ore_Onyxium_Slate.png",
-  "Categories": ["Blocks.Ores"],
+  "Model": "Resources/Ores/Ore_Large.blockymodel",
+  "Texture": "Resources/Ores/Ore_Textures/Onyxium.png",
+  "IconProperties": {
+    "Scale": 0.57323,
+    "Translation": [
+      -3.6,
+      -16.200001
+    ],
+    "Rotation": [
+      22.5,
+      45,
+      22.5
+    ]
+  },
+  "Categories": [
+    "Blocks.Ores"
+  ],
   "BlockType": {
     "Material": "Solid",
     "DrawType": "CubeWithModel",
     "CustomModel": "Resources/Ores/Ore_Large.blockymodel",
     "CustomModelTexture": [
-      {"Texture": "Resources/Ores/Ore_Textures/Onyxium.png", "Weight": 1}
+      {
+        "Texture": "Resources/Ores/Ore_Textures/Onyxium.png",
+        "Weight": 1
+      }
     ],
     "Group": "Stone",
     "Flags": {},
@@ -21,19 +40,41 @@
           "Container": {
             "Type": "Multiple",
             "Containers": [
-              {"Type": "Single", "Item": {"ItemId": "Ore_Onyxium"}},
-              {"Type": "Single", "Item": {"ItemId": "Rock_Slate_Cobble"}}
+              {
+                "Type": "Single",
+                "Item": {
+                  "ItemId": "Ore_Onyxium"
+                }
+              },
+              {
+                "Type": "Single",
+                "Item": {
+                  "ItemId": "Rock_Slate_Cobble"
+                }
+              }
             ]
           }
         }
       }
     },
-    "Textures": [{"Weight": 1, "All": "BlockTextures/Rock_Slate.png"}],
+    "Textures": [
+      {
+        "Weight": 1,
+        "All": "BlockTextures/Rock_Slate.png"
+      }
+    ],
     "ParticleColor": "#4a0080",
     "BlockSoundSetId": "Stone"
   },
   "PlayerAnimationsId": "Block",
-  "Tags": {"Type": ["Ore"], "Family": ["Onyxium"]},
+  "Tags": {
+    "Type": [
+      "Ore"
+    ],
+    "Family": [
+      "Onyxium"
+    ]
+  },
   "MaxStack": 25,
   "ItemSoundSetId": "ISS_Blocks_Stone"
 }

@@ -3,13 +3,32 @@
     "Name": "Tin Ore (Basalt)"
   },
   "Icon": "Icons/ItemsGenerated/Ore_Tin_Basalt.png",
-  "Categories": ["Blocks.Ores"],
+  "Model": "Resources/Ores/Ore_Large.blockymodel",
+  "Texture": "Resources/Ores/Ore_Textures/Tin.png",
+  "IconProperties": {
+    "Scale": 0.57323,
+    "Translation": [
+      -3.6,
+      -16.200001
+    ],
+    "Rotation": [
+      22.5,
+      45,
+      22.5
+    ]
+  },
+  "Categories": [
+    "Blocks.Ores"
+  ],
   "BlockType": {
     "Material": "Solid",
     "DrawType": "CubeWithModel",
     "CustomModel": "Resources/Ores/Ore_Large.blockymodel",
     "CustomModelTexture": [
-      {"Texture": "Resources/Ores/Ore_Textures/Tin.png", "Weight": 1}
+      {
+        "Texture": "Resources/Ores/Ore_Textures/Tin.png",
+        "Weight": 1
+      }
     ],
     "Group": "Stone",
     "Flags": {},
@@ -21,20 +40,41 @@
           "Container": {
             "Type": "Multiple",
             "Containers": [
-              {"Type": "Single", "Item": {"ItemId": "Ore_Tin"}},
-              {"Type": "Single", "Item": {"ItemId": "Rock_Basalt_Cobble"}}
+              {
+                "Type": "Single",
+                "Item": {
+                  "ItemId": "Ore_Tin"
+                }
+              },
+              {
+                "Type": "Single",
+                "Item": {
+                  "ItemId": "Rock_Basalt_Cobble"
+                }
+              }
             ]
           }
         }
       }
     },
-    
-    "Textures": [{"Weight": 1, "All": "BlockTextures/Rock_Basalt.png"}],
+    "Textures": [
+      {
+        "Weight": 1,
+        "All": "BlockTextures/Rock_Basalt.png"
+      }
+    ],
     "ParticleColor": "#c0c0c0",
     "BlockSoundSetId": "Stone"
   },
   "PlayerAnimationsId": "Block",
-  "Tags": {"Type": ["Ore"], "Family": ["Tin"]},
+  "Tags": {
+    "Type": [
+      "Ore"
+    ],
+    "Family": [
+      "Tin"
+    ]
+  },
   "MaxStack": 25,
   "ItemSoundSetId": "ISS_Blocks_Stone"
 }
